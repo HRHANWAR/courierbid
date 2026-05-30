@@ -1,0 +1,305 @@
+<!-- wp:html -->
+<div class="cb-home antialiased">
+	<span class="tw-cb-utility-probe" aria-hidden="true">Tailwind utility probe</span>
+	<header class="cb-nav cb-nav--home max-w-full" aria-label="Primary navigation">
+		<a class="cb-brand" href="/">CourierBid</a>
+		<nav class="cb-nav__links" aria-label="Homepage sections">
+			<a href="/how-it-works/">How it works</a>
+			<a href="/for-customers/">For Customers</a>
+			<a href="/for-couriers/">For Couriers</a>
+			<a href="/pricing/">Pricing</a>
+			<a href="/faq/">FAQ</a>
+		</nav>
+		<div class="cb-nav__actions">
+			<a class="cb-button cb-link-button cb-button-text cb-button-ghost" href="/login/">Log in</a>
+			<a class="cb-button cb-button-contained cb-button--primary cb-button-primary max-sm:w-full" href="/register/">Get started</a>
+			<details class="cb-mobile-menu">
+				<summary aria-label="Open menu">&#9776;</summary>
+				<nav aria-label="Mobile homepage navigation">
+					<a href="/how-it-works/">How it works</a>
+					<a href="/for-customers/">For Customers</a>
+					<a href="/for-couriers/">For Couriers</a>
+					<a href="/pricing/">Pricing</a>
+					<a href="/faq/">FAQ</a>
+					<a href="/login/">Log in</a>
+					<a href="/register/">Get started</a>
+				</nav>
+			</details>
+		</div>
+	</header>
+	<a class="cb-mobile-fab" href="/register/">Post a job</a>
+
+	<main>
+		<section class="cb-hero">
+			<div class="cb-container cb-hero__grid items-center gap-8 lg:gap-12">
+				<div class="cb-hero__content min-w-0">
+					<p class="cb-eyebrow">Verified courier marketplace</p>
+					<h1>Compare courier bids for your next delivery.</h1>
+					<p class="cb-hero__lede">Post one delivery job and let verified UK couriers bid for the work. Compare price, timing, rating, and vehicle fit before you choose.</p>
+					<form class="cb-paper cb-quote-form cb-form-card w-full max-w-full" action="/register/" method="get" data-cb-quote-form aria-describedby="cb-home-quote-status" novalidate>
+						<div class="cb-paper cb-quote-form__fields gap-4">
+							<label>
+								<span>From</span>
+								<input type="text" name="pickup_postcode" autocomplete="postal-code" placeholder="Enter pickup postcode" required />
+							</label>
+							<label>
+								<span>To</span>
+								<input type="text" name="delivery_postcode" autocomplete="postal-code" placeholder="Enter delivery postcode" required />
+							</label>
+						</div>
+						<button class="cb-button cb-button-contained cb-button--primary cb-button-primary cb-button-lg cb-quote-form__cta max-sm:w-full" type="submit">Compare bids</button>
+						<div class="cb-join-cta">
+							<span>Are you a courier?</span>
+							<a href="/register/?role=courier">Join free</a>
+						</div>
+					</form>
+					<!-- Implementation note: convert the estimate result into an authenticated job draft when that flow exists. -->
+					<p id="cb-home-quote-status" class="cb-alert cb-form-status cb-form-status--warning cb-quote-status" data-cb-quote-status role="status" aria-live="polite" hidden>Add a route to see how the bidding flow works before creating an account.</p>
+					<p class="cb-trust-line">Free to post <span>&middot;</span> No subscription <span>&middot;</span> Verified couriers only</p>
+				</div>
+
+				<aside class="cb-bid-preview min-w-0 overflow-hidden" aria-label="Example delivery bids">
+					<div class="cb-hero-illustration" aria-hidden="true" data-cb-theme-image="home_hero">
+						<div class="cb-map-pin cb-map-pin--one"></div>
+						<div class="cb-map-pin cb-map-pin--two"></div>
+						<div class="cb-route"></div>
+						<div class="cb-van">
+							<span></span>
+						</div>
+						<div class="cb-parcel"></div>
+						<div class="cb-road"></div>
+						<p>London &rarr; Manchester</p>
+					</div>
+					<div class="cb-bid-preview__head">
+						<p class="cb-bid-preview__meta">Example bid comparison</p>
+						<span class="cb-badge cb-badge--success">Preview</span>
+					</div>
+					<h2>London SW1 &rarr; Manchester M1</h2>
+					<div data-cb-live-bids>
+					<div class="cb-mini-bid cb-mini-bid--best">
+						<div>
+							<strong>Mark T. &#9733; Best value</strong>
+							<span>4.9 (203 jobs) &middot; &#128656; Large Van</span>
+						</div>
+						<div>
+							<strong>&pound;82</strong>
+							<span>3hr 20min</span>
+						</div>
+					</div>
+					<div class="cb-mini-bid">
+						<div>
+							<strong>Sarah L.</strong>
+							<span>4.8 (156 jobs) &middot; &#128656; Van</span>
+						</div>
+						<div>
+							<strong>&pound;95</strong>
+							<span>3hr 0min</span>
+						</div>
+					</div>
+					<div class="cb-mini-bid">
+						<div>
+							<strong>James P.</strong>
+							<span>5.0 (89 jobs) &middot; &#128663; Car</span>
+						</div>
+						<div>
+							<strong>&pound;110</strong>
+							<span>2hr 45min</span>
+						</div>
+					</div>
+					</div>
+				</aside>
+			</div>
+		</section>
+
+		<section class="cb-trust-strip" aria-label="Trust features">
+			<div class="cb-container cb-trust-strip__grid">
+				<span><strong>Secure</strong> payment flow</span>
+				<span><strong>Verified</strong> ID-checked couriers</span>
+				<span><strong>Tracked</strong> pickup to delivery</span>
+				<span><strong>Protected</strong> Dispute support</span>
+				<span><strong>UK-wide</strong> 200+ cities</span>
+			</div>
+		</section>
+
+		<section class="cb-section" id="how-it-works">
+			<div class="cb-container">
+				<div class="cb-section-heading">
+					<p class="cb-eyebrow">How It Works</p>
+					<h2>Post once, compare bids, choose with confidence</h2>
+					<p>CourierBid helps customers compare courier bids on price, timing, rating, and vehicle fit before booking.</p>
+				</div>
+				<div class="cb-steps gap-6 md:gap-8">
+					<article class="cb-card cb-step-card min-w-0">
+						<span class="cb-pill">Step 01</span>
+						<div class="cb-step-art cb-step-art--post" aria-hidden="true"></div>
+						<span class="cb-card-icon">&#128221;</span>
+						<h3>Post your job</h3>
+						<p>Add the route, item details, timing, and handling notes couriers need to price the job properly.</p>
+					</article>
+					<article class="cb-card cb-step-card min-w-0">
+						<span class="cb-pill">Step 02</span>
+						<div class="cb-step-art cb-step-art--bids" aria-hidden="true"></div>
+						<span class="cb-card-icon">&#128172;</span>
+						<h3>Receive bids</h3>
+						<p>Approved couriers bid with a price, pickup timing, vehicle type, and delivery notes.</p>
+					</article>
+					<article class="cb-card cb-step-card min-w-0">
+						<span class="cb-pill">Step 03</span>
+						<div class="cb-step-art cb-step-art--track" aria-hidden="true"></div>
+						<span class="cb-card-icon">&#10003;</span>
+						<h3>Choose &amp; track</h3>
+						<p>Choose the right courier, pay through the secure flow, then follow pickup and delivery proof.</p>
+					</article>
+				</div>
+			</div>
+		</section>
+
+		<section class="cb-stats" aria-label="CourierBid statistics">
+			<div class="cb-container cb-stats__grid">
+				<div><strong data-cb-public-stat="deliveries_count" data-cb-public-format="plus">0+</strong><span>Deliveries completed</span></div>
+				<div><strong data-cb-public-stat="active_couriers" data-cb-public-format="plus">0+</strong><span>Verified couriers</span></div>
+				<div><strong data-cb-public-stat="first_bid_minutes" data-cb-public-format="minutes">0 min</strong><span>Avg time to first bid</span></div>
+				<div><strong data-cb-public-stat="avg_rating">0/5</strong><span>Customer rating</span></div>
+			</div>
+		</section>
+
+		<section class="cb-section" id="customers">
+			<div class="cb-container">
+				<div class="cb-section-heading">
+					<p class="cb-eyebrow">For Customers</p>
+					<h2>Delivery jobs shaped around your route</h2>
+					<p>From urgent parcels to bulky freight, create one clear job and compare bids from suitable couriers.</p>
+				</div>
+				<div class="cb-services gap-6 md:gap-8">
+					<article class="cb-card cb-service-card min-w-0"><div class="cb-service-art cb-service-art--same-day"></div><h3>Same-day Delivery</h3><p>Fast pickup and drop-off across local routes.</p></article>
+					<article class="cb-card cb-service-card min-w-0"><div class="cb-service-art cb-service-art--parcel"></div><h3>Next-day Parcels</h3><p>Reliable parcel delivery across the UK.</p></article>
+					<article class="cb-card cb-service-card min-w-0"><div class="cb-service-art cb-service-art--furniture"></div><h3>Furniture &amp; Large Items</h3><p>Sofas, appliances, market finds, and more.</p></article>
+					<article class="cb-card cb-service-card min-w-0"><div class="cb-service-art cb-service-art--pallet"></div><h3>Pallet Delivery</h3><p>Standard and oversized pallets for business.</p></article>
+					<article class="cb-card cb-service-card min-w-0"><div class="cb-service-art cb-service-art--freight"></div><h3>Freight &amp; Commercial</h3><p>B2B freight and bulk delivery support.</p></article>
+					<article class="cb-card cb-service-card min-w-0"><div class="cb-service-art cb-service-art--multi"></div><h3>Multi-drop Deliveries</h3><p>Multiple addresses managed in one job.</p></article>
+				</div>
+				<div class="cb-saving-panel">
+					<div>
+						<p class="cb-eyebrow">Illustrative route</p>
+						<h3>Leeds to Bristol sofa delivery</h3>
+						<p>Compare bids side by side before choosing. Review price, timing, vehicle type, and courier rating before accepting.</p>
+					</div>
+					<a class="cb-button cb-button-contained cb-button--primary cb-button-primary max-sm:w-full" href="/register/">Post a delivery job</a>
+				</div>
+			</div>
+		</section>
+
+		<section class="cb-courier-cta" id="couriers">
+			<div class="cb-container cb-courier-cta__grid gap-8 lg:gap-12">
+				<div class="min-w-0">
+					<p class="cb-eyebrow">For Couriers</p>
+					<h2>Find courier work that fits your route.</h2>
+					<p>Join as a verified courier, choose suitable jobs, and set your own bid. Payouts remain tied to proof, completion, and marketplace checks.</p>
+					<ul>
+						<li>Set your own bid prices</li>
+						<li>Choose the jobs you want</li>
+						<li>Upload proof before payout release</li>
+						<li>Payout readiness after completion checks</li>
+					</ul>
+					<div class="cb-courier-cta__actions gap-3 max-sm:grid max-sm:grid-cols-1">
+						<a class="cb-button cb-button--light cb-button-secondary max-sm:w-full" href="/register/?role=courier">Apply to be a courier</a>
+						<a class="cb-button cb-button-outlined cb-button--outline cb-button-outline max-sm:w-full" href="/for-couriers/">How bidding works</a>
+					</div>
+				</div>
+				<div class="cb-courier-visual min-w-0 overflow-hidden" aria-hidden="true" data-cb-theme-image="home_courier">
+					<div class="cb-courier-van"></div>
+					<div class="cb-courier-phone"></div>
+					<div class="cb-courier-chart">
+						<strong>Weekly bid value</strong>
+						<span data-cb-public-stat="avg_weekly_earnings" data-cb-public-format="currency">GBP 0</span>
+						<div></div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="cb-section cb-section--soft">
+			<div class="cb-container">
+				<div class="cb-section-heading">
+					<p class="cb-eyebrow">Marketplace experience</p>
+					<h2>Clearer choices for UK delivery jobs</h2>
+					<p class="cb-rating">&#9733;&#9733;&#9733;&#9733;&#9733; <span><span data-cb-public-stat="avg_rating">0/5</span> customer rating when reviews are available</span></p>
+				</div>
+				<div class="cb-testimonials gap-6 md:gap-8" data-cb-public-testimonials>
+					<article class="cb-card cb-testimonial min-w-0"><p>&#9733;&#9733;&#9733;&#9733;&#9733;</p><blockquote>&ldquo;I can compare courier options before choosing who handles the job.&rdquo;</blockquote><strong>Customer preview</strong><span>Marketplace example</span></article>
+					<article class="cb-card cb-testimonial min-w-0"><p>&#9733;&#9733;&#9733;&#9733;&#9733;</p><blockquote>&ldquo;The route, timing, bids, and proof steps are all in one place.&rdquo;</blockquote><strong>Business preview</strong><span>Marketplace example</span></article>
+					<article class="cb-card cb-testimonial min-w-0"><p>&#9733;&#9733;&#9733;&#9733;&#9733;</p><blockquote>&ldquo;The bidding model makes it easier to choose on price, timing, and fit.&rdquo;</blockquote><strong>CourierBid preview</strong><span>Marketplace example</span></article>
+				</div>
+			</div>
+		</section>
+
+		<section class="cb-section cb-faq" id="faq">
+			<div class="cb-container">
+				<div class="cb-section-heading">
+					<p class="cb-eyebrow">FAQ</p>
+					<h2>Common questions</h2>
+				</div>
+				<div class="cb-faq__list" data-cb-public-faq="home">
+					<details open><summary>How quickly will I get bids?</summary><p>Most customers receive their first bid within minutes, depending on route and availability.</p></details>
+					<details><summary>Are couriers verified?</summary><p>Yes. Courier profiles are designed around ID checks, insurance readiness, and admin review.</p></details>
+					<details><summary>How does payment work?</summary><p>Payments are designed to be handled securely through Stripe once bid acceptance is active.</p></details>
+					<details><summary>What if something goes wrong?</summary><p>Delivery issues can be escalated through support and dispute workflows.</p></details>
+					<details><summary>Is there a subscription fee?</summary><p>No. Customers can request quotes without a subscription.</p></details>
+				</div>
+			</div>
+		</section>
+
+		<section class="cb-final-cta" id="pricing">
+			<div class="cb-container">
+				<h2>Ready to post your first delivery?</h2>
+				<p>Post a clear delivery job and compare bids from verified UK couriers when they are available.</p>
+				<div class="flex flex-wrap justify-center gap-3 max-sm:grid max-sm:grid-cols-1">
+					<a class="cb-button cb-button--light cb-button-secondary max-sm:w-full" href="/register/">Post your delivery</a>
+					<a class="cb-button cb-button-outlined cb-button--outline cb-button-outline max-sm:w-full" href="/for-couriers/">Become a courier</a>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<footer class="cb-footer">
+		<div class="cb-container cb-footer__grid">
+			<div>
+				<a class="cb-footer__brand" href="/">CourierBid</a>
+				<p>The UK courier bidding marketplace.</p>
+			</div>
+			<nav aria-label="Footer product links">
+				<strong>Product</strong>
+				<a href="/how-it-works/">How it works</a>
+				<a href="/pricing/">Pricing</a>
+				<a href="/for-customers/">For Customers</a>
+				<a href="/for-couriers/">For Couriers</a>
+			</nav>
+			<nav aria-label="Footer company links">
+				<strong>Company</strong>
+				<a href="/about/">About</a>
+				<a href="/blog/">Blog</a>
+				<a href="/about/#team">Careers</a>
+				<a href="/contact/">Contact</a>
+			</nav>
+			<nav aria-label="Footer support links">
+				<strong>Support</strong>
+				<a href="/help/">Help</a>
+				<a href="/faq/">FAQ</a>
+				<a href="/trust-and-safety/">Trust &amp; Safety</a>
+				<a href="/contact/">Status</a>
+			</nav>
+			<nav aria-label="Footer legal links">
+				<strong>Legal</strong>
+				<a href="/legal/terms/">Terms</a>
+				<a href="/legal/privacy/">Privacy</a>
+				<a href="/legal/cookies/">Cookies</a>
+				<a href="/legal/privacy/">GDPR</a>
+			</nav>
+		</div>
+		<div class="cb-container cb-footer__bottom">
+			<span>&copy; 2026 CourierBid Ltd. All rights reserved.</span>
+			<span>Secure payments &middot; Verified couriers &middot; Proof workflows</span>
+		</div>
+	</footer>
+</div>
+<!-- /wp:html -->

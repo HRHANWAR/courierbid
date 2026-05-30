@@ -1,0 +1,57 @@
+# Local and environment-specific files.
+.env
+.env.*
+*.log
+/*.sql
+*.sqlite
+*.sqlite3
+*.db
+
+# WordPress runtime configuration.
+wp-config.php
+wp-content/debug.log
+wp-content/advanced-cache.php
+wp-content/object-cache.php
+
+# WordPress Studio / SQLite local integration.
+wp-content/db.php
+wp-content/database/
+wp-content/mu-plugins/sqlite-database-integration/
+wp-content/plugins/sqlite-database-integration/
+
+# WordPress core should be installed by the target host, not versioned here.
+wp-admin/
+wp-includes/
+index.php
+license.txt
+readme.html
+wp-*.php
+xmlrpc.php
+
+# Runtime-generated WordPress content.
+wp-content/uploads/
+wp-content/upgrade/
+wp-content/cache/
+wp-content/backups/
+wp-content/ai1wm-backups/
+wp-content/courierbid-private/
+
+# Track only project-owned plugins/themes.
+wp-content/plugins/*
+!wp-content/plugins/courierbid-marketplace/
+!wp-content/plugins/courierbid-marketplace/database/
+!wp-content/plugins/courierbid-marketplace/database/**
+
+wp-content/themes/*
+!wp-content/themes/courierbid-theme/
+
+# Theme build dependencies and caches.
+wp-content/themes/courierbid-theme/node_modules/
+wp-content/themes/courierbid-theme/.parcel-cache/
+wp-content/themes/courierbid-theme/.cache/
+
+# OS/editor noise.
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

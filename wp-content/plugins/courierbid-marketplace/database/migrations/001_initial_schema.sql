@@ -1,0 +1,265 @@
+-- CourierBid Marketplace (CBM) - Initial schema
+-- Token: %%WP_PREFIX%%
+
+CREATE TABLE %%WP_PREFIX%%cbm_jobs (
+	id BIGINT(20) UNSIGNED NOT NULL AUTO_INCREMENT,
+	customer_id BIGINT(20) UNSIGNED NOT NULL,
+	job_type VARCHAR(50) NOT NULL,
+	pickup_address TEXT NOT NULL,
+	delivery_address TEXT NOT NULL,
+	pickup_lat DECIMAL(10,8) NULL DEFAULT NULL,
+	pickup_lng DECIMAL(11,8) NULL DEFAULT NULL,
+	delivery_lat DECIMAL(10,8) NULL DEFAULT NULL,
+	delivery_lng DECIMAL(11,8) NULL DEFAULT NULL,
+	budget_min DECIMAL(10,2) NULL DEFAULT NULL,
+	budget_max DECIMAL(10,2) NULL DEFAULT NULL,
+	currency VARCHAR(10) NOT NULL DEFAULT 'GBP',
+	pickup_window_start DATETIME NULL DEFAULT NULL,
+	pickup_window_end DATETIME NULL DEFAULT NULL,
+	delivery_deadline DATETIME NULL DEFAULT NULL,
+	status VARCHAR(50) NOT NULL DEFAULT 'draft',
+	accepted_bid_id BIGINT(20) UNSIGNED NULL DEFAULT NULL,
+	created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+	updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+	PRIMARY KEY (id),
+	KEY customer_id (customer_id),
+	KEY status (status),
+	KEY created_at (created_at),
+	KEY status_created_at (status, created_at)
+) DEFAULT CHARACTER SET utf8mb4;
+
+CREATE TABLE %%WP_PREFIX%%cbm_job_items (
+	id BIGINT(20) UNSIGNED NOT NULL AUTO_INCREMENT,
+	job_id BIGINT(20) UNSIGNED NOT NULL,
+	item_type VARCHAR(50) NOT NULL,
+	description TEXT NOT NULL,
+	quantity INT NOT NULL DEFAULT 1,
+	weight DECIMAL(10,2) NULL DEFAULT NULL,
+	length DECIMAL(10,2) NULL DEFAULT NULL,
+	width DECIMAL(10,2) NULL DEFAULT NULL,
+	height DECIMAL(10,2) NULL DEFAULT NULL,
+	value DECIMAL(10,2) NULL DEFAULT NULL,
+	fragile TINYINT(1) NOT NULL DEFAULT 0,
+	created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+	PRIMARY KEY (id),
+	KEY job_id (job_id)
+) DEFAULT CHARACTER SET utf8mb4;
+
+CREATE TABLE %%WP_PREFIX%%cbm_bids (
+	id BIGINT(20) UNSIGNED NOT NULL AUTO_INCREMENT,
+	job_id BIGINT(20) UNSIGNED NOT NULL,
+	courier_id BIGINT(20) UNSIGNED NOT NULL,
+	vehicle_id BIGINT(20) UNSIGNED NULL DEFAULT NULL,
+	bid_amount DECIMAL(10,2) NOT NULL,
+	currency VARCHAR(10) NOT NULL DEFAULT 'GBP',
+	pickup_eta DATETIME NULL DEFAULT NULL,
+	delivery_eta DATETIME NULL DEFAULT NULL,
+	message TEXT NULL DEFAULT NULL,
+	platform_fee DECIMAL(10,2) NULL DEFAULT NULL,
+	estimated_payout DECIMAL(10,2) NULL DEFAULT NULL,
+	status VARCHAR(50) NOT NULL DEFAULT 'pending',
+	created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+	updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+	expires_at DATETIME NULL DEFAULT NULL,
+	PRIMARY KEY (id),
+	KEY job_id (job_id),
+	KEY courier_id (courier_id),
+	KEY job_courier (job_id, courier_id),
+	KEY status (status),
+	KEY created_at (created_at)
+) DEFAULT CHARACTER SET utf8mb4;
+
+CREATE TABLE %%WP_PREFIX%%cbm_vehicles (
+	id BIGINT(20) UNSIGNED NOT NULL AUTO_INCREMENT,
+	courier_id BIGINT(20) UNSIGNED NOT NULL,
+	vehicle_type VARCHAR(50) NOT NULL,
+	registration_number VARCHAR(100) NOT NULL,
+	make VARCHAR(100) NULL DEFAULT NULL,
+	model VARCHAR(100) NULL DEFAULT NULL,
+	capacity_weight DECIMAL(10,2) NULL DEFAULT NULL,
+	status VARCHAR(50) NOT NULL DEFAULT 'active',
+	created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+	updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+	PRIMARY KEY (id),
+	KEY courier_id (courier_id),
+	KEY status (status)
+) DEFAULT CHARACTER SET utf8mb4;
+
+CREATE TABLE %%WP_PREFIX%%cbm_courier_documents (
+	id BIGINT(20) UNSIGNED NOT NULL AUTO_INCREMENT,
+	courier_id BIGINT(20) UNSIGNED NOT NULL,
+	document_type VARCHAR(100) NOT NULL,
+	file_url TEXT NOT NULL,
+	status VARCHAR(50) NOT NULL DEFAULT 'pending',
+	reviewed_by BIGINT(20) UNSIGNED NULL DEFAULT NULL,
+	reviewed_at DATETIME NULL DEFAULT NULL,
+	rejection_reason TEXT NULL DEFAULT NULL,
+	created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+	updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+	PRIMARY KEY (id),
+	KEY courier_id (courier_id),
+	KEY status (status)
+) DEFAULT CHARACTER SET utf8mb4;
+
+CREATE TABLE %%WP_PREFIX%%cbm_tracking_events (
+	id BIGINT(20) UNSIGNED NOT NULL AUTO_INCREMENT,
+	job_id BIGINT(20) UNSIGNED NOT NULL,
+	courier_id BIGINT(20) UNSIGNED NULL DEFAULT NULL,
+	event_type VARCHAR(100) NOT NULL,
+	status VARCHAR(100) NOT NULL,
+	notes TEXT NULL DEFAULT NULL,
+	lat DECIMAL(10,8) NULL DEFAULT NULL,
+	lng DECIMAL(11,8) NULL DEFAULT NULL,
+	created_by BIGINT(20) UNSIGNED NULL DEFAULT NULL,
+	created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+	PRIMARY KEY (id),
+	KEY job_id (job_id),
+	KEY courier_id (courier_id),
+	KEY status (status),
+	KEY created_at (created_at)
+) DEFAULT CHARACTER SET utf8mb4;
+
+CREATE TABLE %%WP_PREFIX%%cbm_proofs (
+	id BIGINT(20) UNSIGNED NOT NULL AUTO_INCREMENT,
+	job_id BIGINT(20) UNSIGNED NOT NULL,
+	courier_id BIGINT(20) UNSIGNED NOT NULL,
+	proof_type VARCHAR(50) NOT NULL,
+	file_url TEXT NULL DEFAULT NULL,
+	recipient_name VARCHAR(255) NULL DEFAULT NULL,
+	signature_url TEXT NULL DEFAULT NULL,
+	notes TEXT NULL DEFAULT NULL,
+	lat DECIMAL(10,8) NULL DEFAULT NULL,
+	lng DECIMAL(11,8) NULL DEFAULT NULL,
+	created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+	PRIMARY KEY (id),
+	KEY job_id (job_id),
+	KEY courier_id (courier_id),
+	KEY proof_type (proof_type)
+) DEFAULT CHARACTER SET utf8mb4;
+
+CREATE TABLE %%WP_PREFIX%%cbm_payments (
+	id BIGINT(20) UNSIGNED NOT NULL AUTO_INCREMENT,
+	job_id BIGINT(20) UNSIGNED NOT NULL,
+	customer_id BIGINT(20) UNSIGNED NOT NULL,
+	courier_id BIGINT(20) UNSIGNED NULL DEFAULT NULL,
+	bid_id BIGINT(20) UNSIGNED NULL DEFAULT NULL,
+	stripe_payment_intent_id VARCHAR(255) NULL DEFAULT NULL,
+	stripe_charge_id VARCHAR(255) NULL DEFAULT NULL,
+	stripe_customer_id VARCHAR(255) NULL DEFAULT NULL,
+	amount DECIMAL(10,2) NOT NULL,
+	platform_fee DECIMAL(10,2) NULL DEFAULT NULL,
+	courier_payout_amount DECIMAL(10,2) NULL DEFAULT NULL,
+	currency VARCHAR(10) NOT NULL DEFAULT 'GBP',
+	status VARCHAR(50) NOT NULL DEFAULT 'requires_payment',
+	refund_status VARCHAR(50) NULL DEFAULT NULL,
+	dispute_status VARCHAR(50) NULL DEFAULT NULL,
+	created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+	updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+	PRIMARY KEY (id),
+	KEY job_id (job_id),
+	KEY courier_id (courier_id),
+	KEY status (status),
+	KEY created_at (created_at)
+) DEFAULT CHARACTER SET utf8mb4;
+
+CREATE TABLE %%WP_PREFIX%%cbm_payouts (
+	id BIGINT(20) UNSIGNED NOT NULL AUTO_INCREMENT,
+	job_id BIGINT(20) UNSIGNED NOT NULL,
+	courier_id BIGINT(20) UNSIGNED NOT NULL,
+	payment_id BIGINT(20) UNSIGNED NULL DEFAULT NULL,
+	stripe_connected_account_id VARCHAR(255) NULL DEFAULT NULL,
+	stripe_transfer_id VARCHAR(255) NULL DEFAULT NULL,
+	stripe_payout_id VARCHAR(255) NULL DEFAULT NULL,
+	amount DECIMAL(10,2) NOT NULL,
+	currency VARCHAR(10) NOT NULL DEFAULT 'GBP',
+	status VARCHAR(50) NOT NULL DEFAULT 'not_ready',
+	release_available_at DATETIME NULL DEFAULT NULL,
+	released_at DATETIME NULL DEFAULT NULL,
+	created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+	updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+	PRIMARY KEY (id),
+	KEY courier_id (courier_id),
+	KEY status (status),
+	KEY payment_id (payment_id)
+) DEFAULT CHARACTER SET utf8mb4;
+
+CREATE TABLE %%WP_PREFIX%%cbm_disputes (
+	id BIGINT(20) UNSIGNED NOT NULL AUTO_INCREMENT,
+	job_id BIGINT(20) UNSIGNED NOT NULL,
+	customer_id BIGINT(20) UNSIGNED NOT NULL,
+	courier_id BIGINT(20) UNSIGNED NULL DEFAULT NULL,
+	raised_by BIGINT(20) UNSIGNED NOT NULL,
+	reason VARCHAR(100) NULL DEFAULT NULL,
+	description TEXT NULL DEFAULT NULL,
+	status VARCHAR(50) NOT NULL DEFAULT 'open',
+	resolution TEXT NULL DEFAULT NULL,
+	assigned_admin_id BIGINT(20) UNSIGNED NULL DEFAULT NULL,
+	created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+	updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+	PRIMARY KEY (id),
+	KEY job_id (job_id),
+	KEY status (status),
+	KEY customer_id (customer_id),
+	KEY courier_id (courier_id)
+) DEFAULT CHARACTER SET utf8mb4;
+
+CREATE TABLE %%WP_PREFIX%%cbm_messages (
+	id BIGINT(20) UNSIGNED NOT NULL AUTO_INCREMENT,
+	job_id BIGINT(20) UNSIGNED NULL DEFAULT NULL,
+	sender_id BIGINT(20) UNSIGNED NOT NULL,
+	receiver_id BIGINT(20) UNSIGNED NULL DEFAULT NULL,
+	message TEXT NOT NULL,
+	message_type VARCHAR(50) NOT NULL DEFAULT 'standard',
+	created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+	PRIMARY KEY (id),
+	KEY job_id (job_id),
+	KEY sender_id (sender_id),
+	KEY receiver_id (receiver_id)
+) DEFAULT CHARACTER SET utf8mb4;
+
+CREATE TABLE %%WP_PREFIX%%cbm_reviews (
+	id BIGINT(20) UNSIGNED NOT NULL AUTO_INCREMENT,
+	job_id BIGINT(20) UNSIGNED NOT NULL,
+	reviewer_id BIGINT(20) UNSIGNED NOT NULL,
+	reviewee_id BIGINT(20) UNSIGNED NOT NULL,
+	rating TINYINT UNSIGNED NOT NULL,
+	review_text TEXT NULL DEFAULT NULL,
+	status VARCHAR(50) NOT NULL DEFAULT 'published',
+	created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+	PRIMARY KEY (id),
+	KEY job_id (job_id),
+	KEY reviewer_id (reviewer_id),
+	KEY reviewee_id (reviewee_id),
+	KEY status (status)
+) DEFAULT CHARACTER SET utf8mb4;
+
+CREATE TABLE %%WP_PREFIX%%cbm_notifications (
+	id BIGINT(20) UNSIGNED NOT NULL AUTO_INCREMENT,
+	user_id BIGINT(20) UNSIGNED NOT NULL,
+	notification_type VARCHAR(100) NOT NULL,
+	title VARCHAR(255) NOT NULL,
+	message TEXT NOT NULL,
+	read_at DATETIME NULL DEFAULT NULL,
+	created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+	PRIMARY KEY (id),
+	KEY user_id (user_id),
+	KEY read_at (read_at),
+	KEY created_at (created_at)
+) DEFAULT CHARACTER SET utf8mb4;
+
+CREATE TABLE %%WP_PREFIX%%cbm_audit_logs (
+	id BIGINT(20) UNSIGNED NOT NULL AUTO_INCREMENT,
+	user_id BIGINT(20) UNSIGNED NULL DEFAULT NULL,
+	action VARCHAR(100) NOT NULL,
+	object_type VARCHAR(100) NOT NULL,
+	object_id BIGINT(20) UNSIGNED NULL DEFAULT NULL,
+	message TEXT NOT NULL,
+	ip_address VARCHAR(100) NULL DEFAULT NULL,
+	created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+	PRIMARY KEY (id),
+	KEY object_type (object_type),
+	KEY object_id (object_id),
+	KEY cbm_audit_object (object_type, object_id),
+	KEY created_at (created_at)
+) DEFAULT CHARACTER SET utf8mb4;
+

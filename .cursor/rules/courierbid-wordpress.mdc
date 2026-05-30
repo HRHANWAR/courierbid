@@ -1,0 +1,82 @@
+---
+description: CourierBid WordPress marketplace architecture and safety rules
+globs:
+  - "**/*.php"
+  - "**/*.js"
+  - "**/*.css"
+  - "**/*.json"
+  - "**/*.md"
+alwaysApply: true
+---
+
+# CourierBid WordPress Rules
+
+## Hard Boundaries
+- Never edit WordPress core files in `wp-admin/` or `wp-includes/`.
+- Never edit bundled default WordPress themes or third-party plugins unless the user explicitly asks.
+- Work on marketplace business logic inside `wp-content/plugins/courierbid-marketplace`.
+- Work on frontend presentation inside `wp-content/themes/courierbid-theme`.
+- Documentation files in the project root may be edited when the task is documentation/planning.
+- Do not remove or alter WordPress Studio SQLite integration files, including `wp-content/db.php` and Studio must-use plugins.
+
+## Plugin Responsibilities
+- The `courierbid-marketplace` plugin owns jobs, bids, courier verification, payments, payouts, disputes, messages, notifications, audit logs, REST APIs, admin actions, database migrations, and integrations.
+- Use custom tables for high-volume marketplace data.
+- Do not rely only on posts/post meta for jobs, bids, payments, payouts, tracking, disputes, messages, or audit logs.
+- Register roles/capabilities in the plugin.
+- Register REST routes in the plugin with explicit `permission_callback` functions.
+- Use activation hooks for safe setup and deactivation hooks for non-destructive cleanup only.
+
+## Theme Responsibilities
+- The `courierbid-theme` theme owns public layout, portal presentation, templates, template parts, design tokens, block patterns, and styling.
+- Do not put marketplace business rules in templates.
+- Do not calculate payment totals, platform fees, courier payouts, refunds, or dispute outcomes in the theme.
+- Theme code should consume server-calculated values from the plugin.
+
+## WordPress Security Baseline
+- Add `ABSPATH` guards to PHP files.
+- Use nonces for browser-submitted forms and state-changing actions.
+- Use `current_user_can()` and explicit role/capability checks for admin and portal actions.
+- Sanitize all input.
+- Escape all output with the correct context-specific escaping function.
+- Use `$wpdb->prepare()` for dynamic queries.
+- Every REST route must have a `permission_callback`; do not use public callbacks for private data.
+- Enforce resource ownership checks to prevent IDOR vulnerabilities.
+
+## Database And Migrations
+- Use `dbDelta()` for table creation and safe schema changes.
+- Keep migrations versioned and non-destructive.
+- Do not drop tables, delete marketplace data, or reset schema unless the user explicitly approves it.
+- Add indexes for `customer_id`, `courier_id`, `job_id`, `status`, timestamps, payment references, payout references, dispute references, and audit object references when relevant.
+- Remember WordPress Studio uses SQLite integration locally; avoid unsupported SQL features such as `FULLTEXT` indexes.
+
+## Stripe And Payments
+- Do not hardcode Stripe secret keys, webhook secrets, connected account IDs, API keys, or production credentials.
+- Create PaymentIntents, transfers, refunds, and payout actions server-side only.
+- Never trust frontend-submitted totals, bid amounts, platform fees, courier payouts, refund amounts, or Stripe destination values.
+- Verify Stripe webhook signatures before processing events.
+- Process Stripe webhook events idempotently.
+- Use idempotency keys for Stripe write operations.
+- Do not create payout release logic without proof of delivery, completion checks, dispute checks, and audit logging.
+
+## Privacy And Documents
+- Do not expose private courier verification documents through public routes.
+- Do not expose proof of delivery/pickup URLs publicly.
+- Use permission-checked access and signed URLs for private files when storage integration is added.
+- Protect full customer and courier contact details before bid acceptance and payment.
+- Do not expose internal admin notes, audit details, or Stripe operational references to public users.
+
+## Admin And Audit
+- All payment, payout, refund, dispute, verification, suspension, role/capability, and settings actions must be prepared for audit logging.
+- Admin actions that change sensitive state should require a reason field when practical.
+- Finance actions should require finance/admin capabilities.
+- Verification actions should require verification/admin capabilities.
+- Support actions should require support/admin capabilities.
+
+## Development Discipline
+- Inspect files before editing.
+- Keep changes small and related to the task.
+- Preserve unrelated user changes.
+- Ask before destructive changes.
+- Do not create production integrations until requested.
+- After coding, summarize changed files and provide a focused test plan.

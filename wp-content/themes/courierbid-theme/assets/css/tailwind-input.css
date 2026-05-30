@@ -1,0 +1,35 @@
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@source "../../*.php";
+@source "../../templates/**/*.html";
+@source "../../inc/**/*.php";
+@source "../js/**/*.js";
+@source "../../../../plugins/courierbid-marketplace/**/*.php";
+
+@theme {
+	--color-cb-blue: #1a56db;
+	--color-cb-navy: #1e3a5f;
+	--color-cb-ink: #111827;
+	--color-cb-muted: #6b7280;
+	--color-cb-soft: #f9fafb;
+	--color-cb-border: #d1d5db;
+	--color-cb-success: #057a55;
+	--color-cb-warning: #92400e;
+	--color-cb-danger: #c81e1e;
+	--font-cb-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+	--font-cb-heading: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+	--radius-cb-sm: 8px;
+	--radius-cb-md: 10px;
+	--radius-cb: 12px;
+	--radius-cb-lg: 16px;
+	--radius-cb-xl: 20px;
+	--shadow-cb-card: 0 14px 34px rgba(17, 24, 39, 0.07);
+	--shadow-cb-panel: 0 22px 60px rgba(30, 58, 95, 0.1);
+}
+
+@layer components {
+	.tw-cb-utility-probe {
+		@apply sr-only;
+	}
+}

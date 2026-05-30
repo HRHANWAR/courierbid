@@ -1,0 +1,22 @@
+{
+  "name": "courierbid-theme",
+  "version": "1.0.0",
+  "description": "Local Tailwind CSS build pipeline for the CourierBid WordPress theme.",
+  "private": true,
+  "scripts": {
+    "tw:build": "tailwindcss -i ./assets/css/tailwind-input.css -o ./assets/css/tailwind.css",
+    "tw:build:min": "tailwindcss -i ./assets/css/tailwind-input.css -o ./assets/css/tailwind.min.css --minify",
+    "tw:watch": "tailwindcss -i ./assets/css/tailwind-input.css -o ./assets/css/tailwind.css --watch"
+  },
+  "keywords": [
+    "wordpress",
+    "tailwindcss",
+    "courierbid"
+  ],
+  "author": "",
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.0",
+    "tailwindcss": "^4.3.0"
+  }
+}

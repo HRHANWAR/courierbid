@@ -1,0 +1,227 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.7/theme.json",
+	"version": 3,
+	"settings": {
+		"appearanceTools": true,
+		"color": {
+			"defaultPalette": false,
+			"palette": [
+				{
+					"color": "#ffffff",
+					"name": "Base",
+					"slug": "base"
+				},
+				{
+					"color": "#111827",
+					"name": "Ink",
+					"slug": "ink"
+				},
+				{
+					"color": "#1a56db",
+					"name": "CourierBid Blue",
+					"slug": "courierbid-blue"
+				},
+				{
+					"color": "#1e3a5f",
+					"name": "CourierBid Navy",
+					"slug": "courierbid-navy"
+				},
+				{
+					"color": "#f9fafb",
+					"name": "Soft Surface",
+					"slug": "soft-surface"
+				},
+				{
+					"color": "#6b7280",
+					"name": "Muted",
+					"slug": "muted"
+				},
+				{
+					"color": "#d1d5db",
+					"name": "Border",
+					"slug": "border"
+				},
+				{
+					"color": "#e1effe",
+					"name": "Pale Blue",
+					"slug": "pale-blue"
+				},
+				{
+					"color": "#c7d6eb",
+					"name": "Navy Text",
+					"slug": "navy-text"
+				},
+				{
+					"color": "#def7ec",
+					"name": "Success Surface",
+					"slug": "success-surface"
+				},
+				{
+					"color": "#057a55",
+					"name": "Success",
+					"slug": "success"
+				},
+				{
+					"color": "#f59e0b",
+					"name": "Star",
+					"slug": "star"
+				},
+				{
+					"color": "#fde8e8",
+					"name": "Error Surface",
+					"slug": "error-surface"
+				},
+				{
+					"color": "#c81e1e",
+					"name": "Error",
+					"slug": "error"
+				},
+				{
+					"color": "#fef3c7",
+					"name": "Warning Surface",
+					"slug": "warning-surface"
+				},
+				{
+					"color": "#92400e",
+					"name": "Warning",
+					"slug": "warning"
+				},
+				{
+					"color": "#e5edf7",
+					"name": "Placeholder Surface",
+					"slug": "placeholder-surface"
+				}
+			]
+		},
+		"layout": {
+			"contentSize": "720px",
+			"wideSize": "1320px"
+		},
+		"spacing": {
+			"spacingScale": {
+				"operator": "*",
+				"increment": 1.5,
+				"steps": 0,
+				"mediumStep": 1.5,
+				"unit": "rem"
+			},
+			"spacingSizes": [
+				{
+					"name": "XS",
+					"slug": "xs",
+					"size": "8px"
+				},
+				{
+					"name": "Small",
+					"slug": "sm",
+					"size": "12px"
+				},
+				{
+					"name": "Medium",
+					"slug": "md",
+					"size": "16px"
+				},
+				{
+					"name": "Large",
+					"slug": "lg",
+					"size": "24px"
+				},
+				{
+					"name": "XL",
+					"slug": "xl",
+					"size": "32px"
+				},
+				{
+					"name": "2XL",
+					"slug": "2-xl",
+					"size": "48px"
+				},
+				{
+					"name": "3XL",
+					"slug": "3-xl",
+					"size": "64px"
+				}
+			],
+			"units": [
+				"%",
+				"px",
+				"rem",
+				"vw",
+				"vh"
+			]
+		},
+		"typography": {
+			"defaultFontSizes": false,
+			"fontFamilies": [
+				{
+					"fontFamily": "\"Inter\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+					"name": "Inter",
+					"slug": "inter"
+				},
+				{
+					"fontFamily": "\"Plus Jakarta Sans\", \"Inter\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+					"name": "Plus Jakarta Sans",
+					"slug": "plus-jakarta"
+				}
+			],
+			"fontSizes": [
+				{
+					"name": "Small",
+					"slug": "small",
+					"size": "14px"
+				},
+				{
+					"name": "Base",
+					"slug": "base",
+					"size": "16px"
+				},
+				{
+					"name": "Large",
+					"slug": "large",
+					"size": "18px"
+				},
+				{
+					"name": "Heading 2",
+					"slug": "heading-2",
+					"size": "36px"
+				},
+				{
+					"name": "Display",
+					"slug": "display",
+					"size": "56px"
+				}
+			]
+		}
+	},
+	"styles": {
+		"color": {
+			"background": "#ffffff",
+			"text": "#111827"
+		},
+		"typography": {
+			"fontFamily": "var:preset|font-family|inter",
+			"fontSize": "16px",
+			"lineHeight": "1.68"
+		},
+		"elements": {
+			"button": {
+				"border": {
+					"radius": "999px"
+				},
+				"spacing": {
+					"padding": {
+						"top": "12px",
+						"right": "20px",
+						"bottom": "12px",
+						"left": "20px"
+					}
+				},
+				"typography": {
+					"fontSize": "14px",
+					"fontWeight": "800",
+					"lineHeight": "1.15"
+				}
+			}
+		}
+	}
+}

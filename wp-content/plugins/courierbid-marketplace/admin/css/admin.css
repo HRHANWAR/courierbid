@@ -1,0 +1,27 @@
+/* CourierBid Marketplace - Phase 1 minimal admin styling */
+.cbm-cards{
+	display:grid;
+	gap:16px;
+	grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+}
+.cbm-card{
+	background:#fff;
+	border:1px solid #dcdcde;
+	border-radius:6px;
+	padding:16px;
+}
+.cbm-card h3{
+	margin:0 0 8px;
+}
+.cbm-card-value{
+	font-size:24px;
+	font-weight:600;
+	line-height:1.2;
+}
+.cbm-card a{
+	display:inline-block;
+	margin-top:10px;
+	font-weight:600;
+	text-decoration:none;
+}
+
